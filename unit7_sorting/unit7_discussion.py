@@ -17,9 +17,8 @@ from random import Random
 
 
 # Author: JAB
-# Optional key functions select comparable values from records.
-# Optional stats dictionaries accumulate pairwise key comparisons only.
-# Start with {"comparisons": 0} for a new count; recursive calls share it.
+# key selects the value to compare.
+# stats accumulates key comparisons; use a fresh dictionary per run.
 def bubble_sort(lst, *, key=None, stats=None):
     """
     TODO (JAB):
@@ -39,13 +38,13 @@ def bubble_sort(lst, *, key=None, stats=None):
     if stats is not None:
         stats.setdefault("comparisons", 0)
 
-    # Each pass leaves the largest remaining value at the right boundary.
+    # Each pass puts the largest remaining value in its sorted position.
     for end in range(len(result) - 1, 0, -1):
         swapped = False
         for position in range(end):
             if stats is not None:
                 stats["comparisons"] += 1
-            # Equal keys stay in their original order because only > swaps.
+            # Equal keys stay in their original order.
             if key_value(result[position]) > key_value(result[position + 1]):
                 result[position], result[position + 1] = (
                     result[position + 1], result[position]
@@ -72,7 +71,7 @@ def merge_sort(lst, *, key=None, stats=None):
     """
     if stats is not None:
         stats.setdefault("comparisons", 0)
-    # A new list is returned even when no comparisons are necessary.
+    # Empty and single-item inputs still return a new list.
     if len(lst) <= 1:
         return lst.copy()
 
@@ -106,7 +105,7 @@ def merge(left, right, *, key=None, stats=None):
     while left_position < len(left) and right_position < len(right):
         if stats is not None:
             stats["comparisons"] += 1
-        # Taking the left record on ties preserves the original tie order.
+        # Take the left item first when keys match.
         if key_value(left[left_position]) <= key_value(right[right_position]):
             result.append(left[left_position])
             left_position += 1
@@ -114,7 +113,7 @@ def merge(left, right, *, key=None, stats=None):
             result.append(right[right_position])
             right_position += 1
 
-    # Only one half can still have values; both extensions also handle empties.
+    # Add any values left in either half.
     result.extend(left[left_position:])
     result.extend(right[right_position:])
     return result
@@ -129,7 +128,7 @@ def require(condition, message):
 def checked_results(values, *, key=None):
     """Verify both algorithms independently and return their results/counts."""
     original = values.copy()
-    # The built-in sort is an independent check, never an implementation step.
+    # Use sorted() only to check the results.
     expected = sorted(values, key=key)
     results = {}
     for name, algorithm in (("Bubble sort", bubble_sort), ("Merge sort", merge_sort)):
@@ -166,7 +165,7 @@ def main():
 
     print("\n=== DATASET #1 ===")
     print("TODO: Create an unsorted dataset and test both sorting algorithms.")
-    # These arrival-order IDs continue the Unit 5 save-state example.
+    # Reuse the save IDs from Unit 5.
     save_ids = [1050, 1025, 1075, 1001, 1035, 1060, 1090]
     show_dataset(save_ids)
 
@@ -182,7 +181,7 @@ def main():
 
     print("\n=== DATASET #2 ===")
     print("TODO: Create a second dataset and compare sorting results.")
-    # Playtime minutes include a tie and a final value that needs moving.
+    # Include duplicate and out-of-order playtimes.
     playtimes = [10, 20, 20, 30, 45, 60, 25]
     show_dataset(playtimes)
 
@@ -215,7 +214,7 @@ def main():
         show_dataset(values)
 
     print("\n=== EMULATOR SAVE-STATE MENU ===")
-    # These records model metadata only; no emulator save files are changed.
+    # These records represent save metadata.
     saves = [
         {"id": 1060, "description": "Final stage checkpoint", "minutes": 90},
         {"id": 1001, "description": "Opening checkpoint", "minutes": 10},
@@ -239,7 +238,7 @@ def main():
 
     print("\n=== COMPARISON COUNTS ===")
     print("Case | n | Bubble sort comparisons | Merge sort comparisons")
-    # A fixed seed gives repeatable inputs; both algorithms receive the same list.
+    # Use repeatable inputs for both algorithms.
     random_values = Random(315)
     for size in (100, 200):
         values = list(range(size))
