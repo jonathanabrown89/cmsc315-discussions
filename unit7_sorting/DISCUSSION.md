@@ -1,6 +1,6 @@
 # Unit 7 Discussion: Sorting Emulator Save States
 
-GitHub repository: [cmsc315-discussions — Unit 7](https://github.com/jonathanabrown89/cmsc315-discussions/tree/unit7-sorting-draft/unit7_sorting)
+GitHub repository: [cmsc315-discussions](https://github.com/jonathanabrown89/cmsc315-discussions)
 
 For this discussion, I continued my emulator save-state example by comparing bubble sort and merge sort. Last week's dictionary let me look up a known save ID. This week, I organized saves for browsing. I tested an unsorted list of seven IDs and a second list of playtime values. Both algorithms produced the same sorted results without changing the original lists. I also sorted save records by playtime and checked that saves with matching playtimes kept their original order.
 
