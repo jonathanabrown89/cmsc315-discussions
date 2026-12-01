@@ -47,8 +47,6 @@ With constant-time key extraction and comparisons, bubble sort had O(n²) averag
 
 I ran `python unit7_sorting/unit7_discussion.py` from the repository root using Python 3.12.16. The script used no third-party packages. I checked both datasets, all five edge cases, stable save-record ordering, input preservation, and the comparison counts. I also verified that all six TODO sections and original source comments were preserved, with JAB used for the author and instruction labels.
 
-I included the discussion post and its 169-word reflection in [DISCUSSION.md](DISCUSSION.md).
-
 Expected output included:
 
 ```text
